@@ -9,13 +9,19 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    }
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./react/styles/sherpa.css": "./dist/react/styles/sherpa.css"
   },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && npm run copy-assets",
+    "copy-assets": "cp -r src/react/styles dist/react/",
     "dev": "tsc --watch",
     "docs": "docsify serve docs",
     "test": "vitest run",
@@ -31,13 +37,30 @@
     "walkthrough",
     "tooltip",
     "spotlight",
-    "framework-agnostic"
+    "framework-agnostic",
+    "react"
   ],
   "author": "",
   "license": "MIT",
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "react-dom": ">=17.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@types/node": "^20.10.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
     "docsify-cli": "^4.4.4",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
     "typescript": "^5.3.0",
     "vitest": "^4.0.0"
   }

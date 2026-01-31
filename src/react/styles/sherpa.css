@@ -1,0 +1,539 @@
+/**
+ * Sherpa default styles.
+ *
+ * Import this file to use the default styling:
+ * import 'sherpa/react/styles/sherpa.css';
+ */
+
+/* CSS Variables for theming */
+:root {
+  --sherpa-primary: #4f46e5;
+  --sherpa-primary-hover: #4338ca;
+  --sherpa-bg: #ffffff;
+  --sherpa-bg-secondary: #f9fafb;
+  --sherpa-text: #1f2937;
+  --sherpa-text-secondary: #6b7280;
+  --sherpa-border: #e5e7eb;
+  --sherpa-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --sherpa-shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --sherpa-radius: 8px;
+  --sherpa-radius-lg: 12px;
+  --sherpa-transition: 150ms ease;
+  --sherpa-backdrop: rgba(0, 0, 0, 0.5);
+  --sherpa-z-index: 10000;
+}
+
+/* Base overlay */
+.sherpa-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--sherpa-z-index);
+  pointer-events: none;
+}
+
+.sherpa-overlay > * {
+  pointer-events: auto;
+}
+
+/* Common title and content */
+.sherpa-title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--sherpa-text);
+  line-height: 1.4;
+}
+
+.sherpa-content {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--sherpa-text-secondary);
+  line-height: 1.5;
+}
+
+.sherpa-content:last-child {
+  margin-bottom: 0;
+}
+
+/* Controls */
+.sherpa-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--sherpa-border);
+  margin-top: 12px;
+}
+
+.sherpa-controls-left,
+.sherpa-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sherpa-controls-center {
+  flex: 1;
+  text-align: center;
+}
+
+.sherpa-progress {
+  font-size: 12px;
+  color: var(--sherpa-text-secondary);
+}
+
+/* Buttons */
+.sherpa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all var(--sherpa-transition);
+}
+
+.sherpa-btn:focus {
+  outline: 2px solid var(--sherpa-primary);
+  outline-offset: 2px;
+}
+
+.sherpa-btn-next,
+.sherpa-btn-primary {
+  background: var(--sherpa-primary);
+  color: white;
+}
+
+.sherpa-btn-next:hover,
+.sherpa-btn-primary:hover {
+  background: var(--sherpa-primary-hover);
+}
+
+.sherpa-btn-prev,
+.sherpa-btn-secondary {
+  background: var(--sherpa-bg-secondary);
+  color: var(--sherpa-text);
+}
+
+.sherpa-btn-prev:hover,
+.sherpa-btn-secondary:hover {
+  background: var(--sherpa-border);
+}
+
+.sherpa-btn-skip {
+  background: transparent;
+  color: var(--sherpa-text-secondary);
+  padding: 8px;
+}
+
+.sherpa-btn-skip:hover {
+  color: var(--sherpa-text);
+}
+
+/* Tooltip */
+.sherpa-tooltip {
+  position: absolute;
+  max-width: 320px;
+  background: var(--sherpa-bg);
+  border-radius: var(--sherpa-radius);
+  box-shadow: var(--sherpa-shadow);
+  padding: 16px;
+  z-index: var(--sherpa-z-index);
+}
+
+.sherpa-tooltip-arrow {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--sherpa-bg);
+  transform: rotate(45deg);
+  box-shadow: -2px -2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.sherpa-tooltip-top .sherpa-tooltip-arrow {
+  bottom: -6px;
+  left: 50%;
+  margin-left: -6px;
+}
+
+.sherpa-tooltip-bottom .sherpa-tooltip-arrow {
+  top: -6px;
+  left: 50%;
+  margin-left: -6px;
+}
+
+.sherpa-tooltip-left .sherpa-tooltip-arrow {
+  right: -6px;
+  top: 50%;
+  margin-top: -6px;
+}
+
+.sherpa-tooltip-right .sherpa-tooltip-arrow {
+  left: -6px;
+  top: 50%;
+  margin-top: -6px;
+}
+
+/* Spotlight */
+.sherpa-spotlight-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--sherpa-z-index);
+}
+
+.sherpa-spotlight-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sherpa-spotlight-highlight {
+  position: absolute;
+  box-shadow: 0 0 0 4px var(--sherpa-primary);
+  pointer-events: none;
+  z-index: calc(var(--sherpa-z-index) + 1);
+}
+
+.sherpa-spotlight-tooltip {
+  position: absolute;
+  max-width: 360px;
+  background: var(--sherpa-bg);
+  border-radius: var(--sherpa-radius);
+  box-shadow: var(--sherpa-shadow-lg);
+  padding: 20px;
+  z-index: calc(var(--sherpa-z-index) + 2);
+}
+
+/* Modal */
+.sherpa-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--sherpa-z-index);
+}
+
+.sherpa-modal-backdrop-dim {
+  background: var(--sherpa-backdrop);
+}
+
+.sherpa-modal {
+  position: relative;
+  max-width: 480px;
+  width: 90%;
+  background: var(--sherpa-bg);
+  border-radius: var(--sherpa-radius-lg);
+  box-shadow: var(--sherpa-shadow-lg);
+  overflow: hidden;
+}
+
+.sherpa-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  color: var(--sherpa-text-secondary);
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all var(--sherpa-transition);
+}
+
+.sherpa-modal-close:hover {
+  background: var(--sherpa-bg-secondary);
+  color: var(--sherpa-text);
+}
+
+.sherpa-modal-content {
+  padding: 24px;
+}
+
+.sherpa-modal-footer {
+  padding: 16px 24px;
+  background: var(--sherpa-bg-secondary);
+}
+
+.sherpa-modal-footer .sherpa-controls {
+  border-top: none;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* Beacon */
+.sherpa-beacon {
+  width: 16px;
+  height: 16px;
+  background: var(--sherpa-primary);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: var(--sherpa-z-index);
+}
+
+.sherpa-beacon-pulse {
+  animation: sherpa-pulse 2s infinite;
+}
+
+@keyframes sherpa-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(79, 70, 229, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
+  }
+}
+
+.sherpa-beacon-tooltip {
+  position: absolute;
+  max-width: 320px;
+  background: var(--sherpa-bg);
+  border-radius: var(--sherpa-radius);
+  box-shadow: var(--sherpa-shadow);
+  padding: 16px;
+  z-index: calc(var(--sherpa-z-index) + 1);
+}
+
+/* Coachmark */
+.sherpa-coachmark-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--sherpa-z-index);
+}
+
+.sherpa-coachmark-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sherpa-coachmark-highlight {
+  position: absolute;
+  border: 3px solid var(--sherpa-primary);
+  pointer-events: none;
+  z-index: calc(var(--sherpa-z-index) + 1);
+}
+
+.sherpa-coachmark-card {
+  position: absolute;
+  max-width: 400px;
+  background: var(--sherpa-bg);
+  border-radius: var(--sherpa-radius-lg);
+  box-shadow: var(--sherpa-shadow-lg);
+  padding: 24px;
+  z-index: calc(var(--sherpa-z-index) + 2);
+}
+
+/* Popover */
+.sherpa-popover {
+  position: absolute;
+  max-width: 400px;
+  background: var(--sherpa-bg);
+  border-radius: var(--sherpa-radius-lg);
+  box-shadow: var(--sherpa-shadow-lg);
+  z-index: var(--sherpa-z-index);
+}
+
+.sherpa-popover-arrow {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--sherpa-bg);
+  transform: rotate(45deg);
+  box-shadow: -2px -2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.sherpa-popover-top .sherpa-popover-arrow {
+  bottom: -8px;
+  left: 50%;
+  margin-left: -8px;
+}
+
+.sherpa-popover-bottom .sherpa-popover-arrow {
+  top: -8px;
+  left: 50%;
+  margin-left: -8px;
+}
+
+.sherpa-popover-left .sherpa-popover-arrow {
+  right: -8px;
+  top: 50%;
+  margin-top: -8px;
+}
+
+.sherpa-popover-right .sherpa-popover-arrow {
+  left: -8px;
+  top: 50%;
+  margin-top: -8px;
+}
+
+.sherpa-popover-content {
+  padding: 20px;
+}
+
+.sherpa-content-rich {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Hotspot */
+.sherpa-hotspot {
+  width: 24px;
+  height: 24px;
+  background: var(--sherpa-primary);
+  border: 2px solid white;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--sherpa-z-index);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.sherpa-hotspot-pulse {
+  animation: sherpa-pulse 2s infinite;
+}
+
+.sherpa-hotspot-content {
+  position: absolute;
+  max-width: 280px;
+  background: var(--sherpa-bg);
+  border-radius: var(--sherpa-radius);
+  box-shadow: var(--sherpa-shadow);
+  padding: 16px;
+  z-index: calc(var(--sherpa-z-index) + 1);
+}
+
+/* Banner */
+.sherpa-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  background: var(--sherpa-bg);
+  box-shadow: var(--sherpa-shadow);
+  z-index: var(--sherpa-z-index);
+}
+
+.sherpa-banner-top {
+  top: 0;
+  border-bottom: 1px solid var(--sherpa-border);
+}
+
+.sherpa-banner-bottom {
+  bottom: 0;
+  border-top: 1px solid var(--sherpa-border);
+}
+
+.sherpa-banner-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  gap: 24px;
+}
+
+.sherpa-banner-text {
+  flex: 1;
+}
+
+.sherpa-banner-text .sherpa-title {
+  margin-bottom: 4px;
+}
+
+.sherpa-banner-text .sherpa-content {
+  margin-bottom: 0;
+}
+
+.sherpa-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sherpa-banner-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  color: var(--sherpa-text-secondary);
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all var(--sherpa-transition);
+}
+
+.sherpa-banner-close:hover {
+  background: var(--sherpa-bg-secondary);
+  color: var(--sherpa-text);
+}
+
+/* Nudge */
+.sherpa-nudge {
+  width: 12px;
+  height: 12px;
+  background: var(--sherpa-primary);
+  border: 2px solid white;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: var(--sherpa-z-index);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  animation: sherpa-nudge-bounce 1s ease-in-out infinite;
+}
+
+@keyframes sherpa-nudge-bounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sherpa-bg: #1f2937;
+    --sherpa-bg-secondary: #374151;
+    --sherpa-text: #f9fafb;
+    --sherpa-text-secondary: #9ca3af;
+    --sherpa-border: #4b5563;
+  }
+}
