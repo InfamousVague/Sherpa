@@ -1,0 +1,15 @@
+- [Home](/)
+- [Getting Started](getting-started/)
+- [API Reference](api-reference.md)
+- **Steps**
+  - [Overview](steps/)
+  - [Display Types](steps/display-types.md)
+- **Tours**
+  - [Overview](tours/)
+- **Navigation**
+  - [Navigation Methods](navigation.md)
+  - [Events](events.md)
+- **Adapters**
+  - [Overview](adapters/)
+  - [Memory](adapters/memory.md)
+  - [localStorage](adapters/localstorage.md)
