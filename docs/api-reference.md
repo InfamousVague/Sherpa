@@ -536,3 +536,106 @@ const localStorageAdapter: StorageAdapter
 ```
 
 Pre-created singleton, SSR-safe.
+
+### createIndexedDBAdapter
+
+```typescript
+function createIndexedDBAdapter(options?: IndexedDBAdapterOptions): StorageAdapter
+
+interface IndexedDBAdapterOptions {
+  dbName?: string;    // default: 'sherpa'
+  storeName?: string; // default: 'state'
+  version?: number;   // default: 1
+}
+```
+
+### createAsyncStorageAdapter
+
+```typescript
+function createAsyncStorageAdapter(asyncStorage: AsyncStorageLike): StorageAdapter
+
+interface AsyncStorageLike {
+  getItem(key: string): Promise<string | null>;
+  setItem(key: string, value: string): Promise<void>;
+  removeItem(key: string): Promise<void>;
+}
+```
+
+### createRedisAdapter
+
+```typescript
+function createRedisAdapter(options: RedisAdapterOptions): StorageAdapter
+
+interface RedisAdapterOptions {
+  client: RedisLike;
+  prefix?: string;  // default: 'sherpa:'
+  ttl?: number;     // optional TTL in seconds
+}
+
+interface RedisLike {
+  get(key: string): Promise<string | null>;
+  set(key: string, value: string): Promise<unknown>;
+  del(key: string): Promise<unknown>;
+}
+```
+
+### createNamespacedAdapter
+
+```typescript
+function createNamespacedAdapter(options: NamespacedAdapterOptions): StorageAdapter
+
+interface NamespacedAdapterOptions {
+  adapter: StorageAdapter;
+  namespace: string;
+  separator?: string; // default: ':'
+}
+```
+
+### createCachedAdapter
+
+```typescript
+function createCachedAdapter(options: CachedAdapterOptions): StorageAdapter
+
+interface CachedAdapterOptions {
+  adapter: StorageAdapter;
+  ttl?: number;     // cache TTL in milliseconds
+  maxSize?: number; // max cache entries (default: Infinity)
+}
+```
+
+### createManagedCachedAdapter
+
+```typescript
+function createManagedCachedAdapter(options: CachedAdapterOptions): CachedStorageAdapter
+
+interface CachedStorageAdapter extends StorageAdapter {
+  clearCache(): void;
+  cacheSize(): number;
+  invalidate(key: string): void;
+}
+```
+
+### createEncryptedAdapter
+
+```typescript
+function createEncryptedAdapter(options: EncryptedAdapterOptions): StorageAdapter
+
+interface EncryptedAdapterOptions {
+  adapter: StorageAdapter;
+  encryption: EncryptionProvider;
+  encryptKeys?: boolean; // default: false
+}
+
+interface EncryptionProvider {
+  encrypt(plaintext: string): Promise<string> | string;
+  decrypt(ciphertext: string): Promise<string> | string;
+}
+```
+
+### createBase64Provider
+
+```typescript
+function createBase64Provider(): EncryptionProvider
+```
+
+Base64 encoding provider for testing (NOT secure encryption).

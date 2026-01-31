@@ -20,6 +20,17 @@ interface StorageAdapter {
 |---------|-------------|-------------|----------|
 | [Memory](memory.md) | Any | Session only | Testing, temporary tours |
 | [localStorage](localstorage.md) | Browser | Persistent | Web applications |
+| [IndexedDB](indexeddb.md) | Browser | Persistent | Large datasets |
+| [AsyncStorage](asyncstorage.md) | React Native | Persistent | Mobile apps |
+| [Redis](redis.md) | Server | Persistent | Server-side apps |
+
+## Wrapper Adapters
+
+| Adapter | Purpose |
+|---------|---------|
+| [Namespaced](namespaced.md) | Prefix keys for multi-user/tenant isolation |
+| [Cached](cached.md) | Add in-memory caching layer |
+| [Encrypted](encrypted.md) | Encrypt stored data |
 
 ## Usage
 
@@ -37,112 +48,28 @@ const sherpa = new Sherpa({
 });
 ```
 
-## Creating Custom Adapters
+## Combining Adapters
 
-For other storage backends, create an adapter that implements `StorageAdapter`:
-
-### AsyncStorage (React Native)
+Wrapper adapters can be combined for powerful configurations:
 
 ```typescript
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { StorageAdapter } from 'sherpa';
+import {
+  Sherpa,
+  createRedisAdapter,
+  createCachedAdapter,
+  createNamespacedAdapter,
+} from 'sherpa';
 
-function createAsyncStorageAdapter(): StorageAdapter {
-  return {
-    async get(key: string): Promise<string | null> {
-      return AsyncStorage.getItem(key);
-    },
-    async set(key: string, value: string): Promise<void> {
-      await AsyncStorage.setItem(key, value);
-    },
-    async remove(key: string): Promise<void> {
-      await AsyncStorage.removeItem(key);
-    },
-  };
-}
-
+// Redis with caching and namespacing
 const sherpa = new Sherpa({
-  storage: createAsyncStorageAdapter(),
+  storage: createNamespacedAdapter({
+    namespace: userId,
+    adapter: createCachedAdapter({
+      ttl: 60000,
+      adapter: createRedisAdapter({ client: redis }),
+    }),
+  }),
 });
-```
-
-### IndexedDB
-
-```typescript
-import type { StorageAdapter } from 'sherpa';
-
-function createIndexedDBAdapter(dbName = 'sherpa'): StorageAdapter {
-  let db: IDBDatabase | null = null;
-
-  const getDB = async (): Promise<IDBDatabase> => {
-    if (db) return db;
-
-    return new Promise((resolve, reject) => {
-      const request = indexedDB.open(dbName, 1);
-      request.onerror = () => reject(request.error);
-      request.onsuccess = () => {
-        db = request.result;
-        resolve(db);
-      };
-      request.onupgradeneeded = () => {
-        request.result.createObjectStore('state');
-      };
-    });
-  };
-
-  return {
-    async get(key: string): Promise<string | null> {
-      const db = await getDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction('state', 'readonly');
-        const request = tx.objectStore('state').get(key);
-        request.onerror = () => reject(request.error);
-        request.onsuccess = () => resolve(request.result ?? null);
-      });
-    },
-
-    async set(key: string, value: string): Promise<void> {
-      const db = await getDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction('state', 'readwrite');
-        const request = tx.objectStore('state').put(value, key);
-        request.onerror = () => reject(request.error);
-        request.onsuccess = () => resolve();
-      });
-    },
-
-    async remove(key: string): Promise<void> {
-      const db = await getDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction('state', 'readwrite');
-        const request = tx.objectStore('state').delete(key);
-        request.onerror = () => reject(request.error);
-        request.onsuccess = () => resolve();
-      });
-    },
-  };
-}
-```
-
-### Server-side (Redis example)
-
-```typescript
-import type { StorageAdapter } from 'sherpa';
-import Redis from 'ioredis';
-
-function createRedisAdapter(redis: Redis): StorageAdapter {
-  return {
-    async get(key: string): Promise<string | null> {
-      return redis.get(key);
-    },
-    async set(key: string, value: string): Promise<void> {
-      await redis.set(key, value);
-    },
-    async remove(key: string): Promise<void> {
-      await redis.del(key);
-    },
-  };
-}
 ```
 
 ## State Stored
